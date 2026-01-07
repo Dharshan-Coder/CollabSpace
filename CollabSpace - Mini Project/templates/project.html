@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h2 class="text-primary">{{ project[1] }}</h2>
+    <p class="mt-3">{{ project[2] }}</p>
+    <p><b>Skills Needed:</b> {{ project[3] }}</p>
+    <p class="text-muted small"><i>Created at:</i> {{ project[5] }}</p>
+
+
+    <a href="/join/{{ project[0] }}" class="btn btn-success mt-2"
+       onclick="return confirm('Are you sure you want to join this project?');">
+       Join Project
+    </a>
+</div>
+
+<h3 class="mt-5">Team Members</h3>
+<ul class="list-group">
+{% for m in members %}
+  <li class="list-group-item">{{ m[0] }}</li>
+{% else %}
+  <li class="list-group-item text-muted">No members yet</li>
+{% endfor %}
+</ul>
+{% endblock %}
